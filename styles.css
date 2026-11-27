@@ -1,0 +1,629 @@
+:root {
+  --bg-page: #f5f3ed;
+  --bg-card: #ffffff;
+  --bg-footer: #e8e5dd;
+  --text-main: #2c2b29;
+  --text-muted: #78756e;
+  --text-body: #57554f;
+  --border-light: #e2dfd7;
+
+  /* Badge Elementi (Index) */
+  --fuoco-bg: #fde8e8;
+  --fuoco-text: #c53030;
+  --terra-bg: #e6f4ea;
+  --terra-text: #276749;
+  --aria-bg: #edf2f7;
+  --aria-text: #4a5568;
+  --acqua-bg: #ebf8ff;
+  --acqua-text: #2b6cb0;
+
+  /* Accenti Elementi (Elementi & Archetipi) */
+  --accent-fuoco: #c95248;
+  --accent-terra: #4a7c59;
+  --accent-aria: #6b7a8f;
+  --accent-acqua: #3b7a9e;
+
+  /* Badge Forza e Sfida (Pagine Segni Singoli) */
+  --badge-forza-bg: #e6b8b3;
+  --badge-forza-text: #8c2d23;
+  --badge-sfida-bg: #cbd5dc;
+  --badge-sfida-text: #3d4f5c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+main {
+  flex: 1;
+  padding-bottom: 180px;
+}
+
+header {
+  padding: 28px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.brand,
+.brand a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.brand a:hover {
+  color: var(--text-main);
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--text-main);
+}
+
+.hero {
+  padding: 56px 0 40px;
+}
+
+.hero h1 {
+  font-family: 'Lora', serif;
+  font-size: 2.25rem;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: 18px;
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  font-size: 0.92rem;
+  color: var(--text-body);
+  max-width: 100%;
+  line-height: 1.65;
+}
+
+.card-link-wrapper {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.card-link-wrapper:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(43, 41, 39, 0.06);
+    color: #1c1a18;
+    border-color: #1c1a18;
+}
+
+.zodiac-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.zodiac-card {
+  width: 218px;
+  height: 218px;
+  background-color: var(--bg-card);
+  border: 1px solid #ece9e1;
+  border-radius: 4px;
+  padding: 32px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.zodiac-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+}
+
+.zodiac-icon {
+  font-size: 1.75rem;
+  margin-bottom: 14px;
+  line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+.zodiac-name {
+  font-family: 'Lora', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.zodiac-dates {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+/* Badge Elementi sulle Card */
+.badge {
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+.badge-fuoco { background-color: var(--fuoco-bg); color: var(--fuoco-text); }
+.badge-terra { background-color: var(--terra-bg); color: var(--terra-text); }
+.badge-aria  { background-color: var(--aria-bg);  color: var(--aria-text);  }
+.badge-acqua { background-color: var(--acqua-bg); color: var(--acqua-text); }
+
+.element-pills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+  margin-bottom: 16px;
+}
+
+.pill {
+  border: 2px solid var(--border-light);
+  padding: 8px 18px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-main);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.element-section {
+  padding: 44px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.element-section:last-child {
+  border-bottom: none;
+}
+
+.element-kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kicker-fuoco { color: var(--accent-fuoco); }
+.kicker-terra { color: var(--accent-terra); }
+.kicker-aria  { color: var(--accent-aria);  }
+.kicker-acqua { color: var(--accent-acqua); }
+
+.element-title {
+  font-family: 'Lora', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.title-fuoco { color: var(--accent-fuoco); }
+.title-terra { color: var(--accent-terra); }
+.title-aria  { color: var(--accent-aria);  }
+.title-acqua { color: var(--accent-acqua); }
+
+.element-desc {
+  font-size: 0.85rem;
+  color: var(--text-body);
+  line-height: 1.65;
+  margin-bottom: 32px;
+  max-width: 880px;
+}
+
+.signs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-left: 16px;
+  border-left: 2px solid var(--border-light);
+}
+
+.sign-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.sign-info h3 {
+  font-family: 'Lora', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.sign-detail {
+  font-size: 0.8rem;
+  color: var(--text-body);
+  line-height: 1.55;
+}
+
+.sign-detail strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.color-swatches {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.archetype-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.archetype-row:first-of-type {
+  border-top: 1px solid var(--border-light);
+}
+
+.archetype-row:last-child {
+  border-bottom: none;
+}
+
+.archetype-text {
+  flex: 1;
+  max-width: 540px;
+}
+
+.archetype-title {
+  font-family: 'Lora', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.archetype-subtitle {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.archetype-desc {
+  font-size: 0.85rem;
+  color: var(--text-body);
+  line-height: 1.65;
+}
+
+.archetype-media {
+  width: 280px;
+  height: 165px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  background-color: #090a0f;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.archetype-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.sign-header {
+  padding: 64px 0 40px;
+}
+
+.sign-header h1 {
+  display: inline-block;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-light);
+  font-family: 'Lora', serif;
+  font-size: 2.35rem;
+  font-weight: 500;
+  color: var(--text-main);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.profile-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.profile-content {
+  flex: 1;
+}
+
+.profile-subtitle {
+  font-family: 'Lora', serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--accent-fuoco);
+  margin-bottom: 20px;
+}
+
+.profile-content p {
+  font-size: 0.80rem;
+  color: var(--text-body);
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.astro-specs {
+  margin-top: 28px;
+  margin-bottom: 28px;
+  font-size: 0.85rem;
+  color: var(--text-body);
+  line-height: 1.75;
+  padding-left: 20px;
+  border-left: 2px solid var(--border-light);
+}
+
+.astro-specs strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.traits-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.trait-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.trait-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.label-forza { color: var(--accent-fuoco); }
+.label-sfida { color: #6c7a86; }
+
+.trait-pill {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px 14px;
+  border-radius: 3px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.pill-forza {
+  background-color: var(--badge-forza-bg);
+  color: var(--badge-forza-text);
+}
+
+.pill-sfida {
+  background-color: var(--badge-sfida-bg);
+  color: var(--badge-sfida-text);
+}
+
+.profile-media {
+  margin-top: 56px;
+  width: 330px;
+  height: 220px;
+  flex-shrink: 0;
+  background: radial-gradient(circle at center, #383534 0%, #1a1818 100%);
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.profile-media img {
+  width: 340px;
+  height: 240px;
+  object-fit: contain;
+}
+
+.media-caption {
+  font-family: 'Lora', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: #a69f98;
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+.myth-section {
+  padding-top: 48px;
+  max-width: 680px;
+}
+
+.myth-section h2 {
+  font-family: 'Lora', serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: 18px;
+}
+
+.myth-section p {
+  font-size: 0.88rem;
+  color: var(--text-body);
+  line-height: 1.75;
+}
+
+.myth-section strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+footer {
+  background-color: var(--bg-footer);
+  padding: 28px 0;
+  margin-top: 35px;
+  text-align: center;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-light);
+}
+
+@media (max-width: 850px) {
+  .zodiac-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .profile-section {
+    flex-direction: column-reverse;
+    gap: 32px;
+  }
+
+  .profile-media {
+    width: 100%;
+    height: 240px;
+  }
+
+  .sign-header {
+    padding: 40px 0 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .archetype-row {
+    flex-direction: column-reverse;
+    gap: 20px;
+  }
+
+  .archetype-media {
+    width: 100%;
+    height: 200px;
+  }
+}
+
+@media (max-width: 650px) {
+  .zodiac-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .signs-list {
+    padding-left: 0;
+  }
+
+  .sign-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed var(--border-light);
+  }
+
+  .sign-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .traits-row {
+    grid-template-columns: 1fr;
+  }
+}
