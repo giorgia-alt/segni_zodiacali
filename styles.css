@@ -204,7 +204,6 @@ header {
 .badge-acqua { background-color: var(--acqua-bg); color: var(--acqua-text); }
 
 .element-pills {
-  display: flex;
   position: sticky;
   justify-content: center;
   flex-wrap: wrap;
