@@ -218,6 +218,7 @@ header {
 }
 
 .pill {
+  background-color: var(--bg-page);
   border: 2px solid var(--border-light);
   padding: 8px 18px;
   font-size: 0.8rem;
